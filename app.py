@@ -76,6 +76,31 @@ def feature_a(bundle):
     print("=" * 50)
 
 
+def feature_b(bundle):
+    print("\n[2] 목표 점수에 필요한 공부 시간")
+    print("목표 점수를 입력하면 공부 시간을 몇 시간으로 잡아야 하는지 알려줍니다.\n")
+    info = ask_student(bundle, ask_hours=False)
+    target = ask_number("목표 점수", 60, 10, 100)
+
+    low, high = bundle["ranges"]["hours"]
+    hours_list = list(range(low, high + 1))
+    scores = predict(bundle, [{**info, "hours": h} for h in hours_list])
+
+    print("\n" + "=" * 50)
+    print(" 공부 시간별 예상 점수")
+    for h, s in zip(hours_list, scores):
+        mark = "  <- 목표 달성" if s >= target else ""
+        print(f"  {h}시간: {s:5.1f}점{mark}")
+    print("-" * 50)
+    enough = [h for h, s in zip(hours_list, scores) if s >= target]
+    if enough:
+        print(f" 목표 {target}점을 넘으려면 공부 시간이 {enough[0]}시간 이상 필요합니다.")
+    else:
+        print(f" {high}시간을 공부해도 예상 점수는 {scores[-1]:.1f}점이라 목표 {target}점에는 못 미칩니다.")
+        print(" 모의고사를 더 풀거나 수면 시간을 늘리는 것도 함께 생각해 보세요.")
+    print("=" * 50)
+
+
 def main():
     bundle = load_model()
     print("=" * 50)
@@ -85,6 +110,7 @@ def main():
 
     menu = {
         "1": ("예상 점수 예측", feature_a),
+        "2": ("목표 점수에 필요한 공부 시간", feature_b),
     }
     while True:
         print("\n메뉴")
