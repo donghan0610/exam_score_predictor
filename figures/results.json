@@ -1,0 +1,68 @@
+{
+  "rows": 9873,
+  "train": 7898,
+  "test": 1975,
+  "baseline": {
+    "LinearRegression": {
+      "R2": 0.9884301209927054,
+      "MAE": 1.6469703984255568
+    },
+    "DecisionTree": {
+      "R2": 0.9752579583738644,
+      "MAE": 2.4081856540084385
+    },
+    "RandomForest": {
+      "R2": 0.9848749751312796,
+      "MAE": 1.8988402338027655
+    },
+    "GradientBoosting": {
+      "R2": 0.9877046347448156,
+      "MAE": 1.6957629944857062
+    }
+  },
+  "tuned": {
+    "DecisionTree": {
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 10
+      },
+      "cv_r2": 0.9840296413394745,
+      "R2": 0.9840579839353718,
+      "MAE": 1.9344704130060877
+    },
+    "RandomForest": {
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      },
+      "cv_r2": 0.9866480288966845,
+      "R2": 0.9864103726506336,
+      "MAE": 1.788953709417259
+    },
+    "GradientBoosting": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 300
+      },
+      "cv_r2": 0.9880833631525503,
+      "R2": 0.9878358512913322,
+      "MAE": 1.6870820111698421
+    }
+  },
+  "lr_cv": 0.9887171183901646,
+  "best": "LinearRegression",
+  "final": {
+    "R2": 0.9884301209927054,
+    "MAE": 1.6469703984255568
+  },
+  "coef": {
+    "hours": 2.851,
+    "prev_score": 1.018,
+    "activity": 0.574,
+    "sleep": 0.472,
+    "papers": 0.189
+  },
+  "intercept": -33.98132449644062
+}
