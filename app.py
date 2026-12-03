@@ -101,6 +101,40 @@ def feature_b(bundle):
     print("=" * 50)
 
 
+def feature_c(bundle):
+    print("\n[3] 공부 계획 비교")
+    print("지금 상태에서 한 가지씩만 바꾸면 점수가 얼마나 오르는지 비교합니다.\n")
+    info = ask_student(bundle)
+    r = bundle["ranges"]
+
+    # (설명, 바꿀 값) 목록. 범위를 넘는 계획은 넣지 않는다.
+    plans = []
+    if info["hours"] + 1 <= r["hours"][1]:
+        plans.append(("공부 시간 1시간 늘리기", {"hours": info["hours"] + 1}))
+    if info["sleep"] + 1 <= r["sleep"][1]:
+        plans.append(("수면 시간 1시간 늘리기", {"sleep": info["sleep"] + 1}))
+    if info["papers"] + 2 <= r["papers"][1]:
+        plans.append(("모의고사 2회 더 풀기", {"papers": info["papers"] + 2}))
+    if info["activity"] == 0:
+        plans.append(("비교과 활동 시작하기", {"activity": 1}))
+    if not plans:
+        print("\n이미 모든 값이 최대라서 비교할 계획이 없습니다.")
+        return
+
+    scores = predict(bundle, [info] + [{**info, **change} for _, change in plans])
+    base = scores[0]
+
+    print("\n" + "=" * 50)
+    print(f" 지금 예상 점수: {base:.1f}점")
+    print("-" * 50)
+    for (name, _), s in zip(plans, scores[1:]):
+        print(f"  {name}: {s:.1f}점 ({s - base:+.1f}점)")
+    print("-" * 50)
+    best = max(range(len(plans)), key=lambda i: scores[i + 1])
+    print(f" 점수가 가장 많이 오르는 계획: {plans[best][0]}")
+    print("=" * 50)
+
+
 def main():
     bundle = load_model()
     print("=" * 50)
@@ -111,6 +145,7 @@ def main():
     menu = {
         "1": ("예상 점수 예측", feature_a),
         "2": ("목표 점수에 필요한 공부 시간", feature_b),
+        "3": ("공부 계획 비교", feature_c),
     }
     while True:
         print("\n메뉴")
