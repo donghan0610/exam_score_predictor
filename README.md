@@ -34,6 +34,3 @@ python app.py     # 프로그램 실행
 Kaggle의 Student Performance (Multiple Linear Regression) 데이터셋입니다.
 https://www.kaggle.com/datasets/nikhil7280/student-performance-multiple-linear-regression
 
-## 참고
-
-- 강의 예제 코드: https://github.com/cgsong0730/ds_and_ai
